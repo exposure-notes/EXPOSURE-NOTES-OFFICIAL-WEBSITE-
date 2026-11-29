@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link
-  href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
   rel="stylesheet"
 >
 
@@ -85,28 +85,21 @@ button {
 
 
 /* =========================================================
-   LOADER
+   LOADER — SIGNATURE
 ========================================================= */
 
 .loader {
   position: fixed;
   inset: 0;
   z-index: 99999;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  display: grid;
+  place-items: center;
   background: var(--bg);
   color: var(--text);
-
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-
-  transition:
-    opacity 1s cubic-bezier(.77,0,.18,1),
-    visibility 0s linear 1s;
+  transition: opacity .65s ease, visibility 0s linear .65s;
 }
 
 .loader.hidden {
@@ -115,74 +108,117 @@ button {
   pointer-events: none;
 }
 
-.loader-inner {
-  width: min(90vw, 700px);
+.loader-intro {
+  width: 100%;
+  padding: 25px 14px;
+  text-align: center;
 }
 
-.loader-top {
+.loader-brand {
   display: flex;
-  justify-content: space-between;
-
-  margin-bottom: 24px;
-
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-
-  letter-spacing: .18em;
-  text-transform: uppercase;
-
-  color: var(--muted);
+  justify-content: center;
+  align-items: baseline;
+  gap: 13px;
+  white-space: nowrap;
 }
 
 .loader-title {
-  font-size: clamp(60px, 12vw, 150px);
-  line-height: .78;
-
-  letter-spacing: -.07em;
-  font-weight: 500;
-}
-
-.loader-title span {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(34px, 7.4vw, 68px);
   font-weight: 400;
+  letter-spacing: -2.5px;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: loaderRevealTitle 1.15s cubic-bezier(.2,.75,.2,1) .1s forwards;
 }
 
-.loader-line {
+.loader-signature {
   position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-7deg) translateY(-5px);
+  opacity: 0;
+  animation: loaderSignIn .7s ease-out 1s forwards;
+}
 
+.loader-signature small {
+  font: 9px "DM Mono", monospace;
+  color: #a69b83;
+  letter-spacing: 1px;
+  margin-left: 3px;
+  margin-bottom: -8px;
+}
+
+.loader-signature strong {
+  font: 400 clamp(25px, 5vw, 37px) "Allura", cursive;
+  color: #d8c9a8;
+}
+
+.loader-flourish {
   width: 100%;
+  height: 12px;
+  overflow: visible;
+  margin-top: -9px;
+}
+
+.loader-flourish path {
+  fill: none;
+  stroke: #d8c9a8;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: loaderDrawSignature .65s ease-out 1.45s forwards;
+}
+
+.loader-divider {
+  width: 0;
   height: 1px;
-
-  margin-top: 35px;
-
-  background: var(--line);
-  overflow: hidden;
+  background: #766b55;
+  margin: 26px auto 17px;
+  animation: loaderExpand .55s ease-out 1.35s forwards;
 }
 
-.loader-line::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background: var(--text);
-
-  transform: translateX(-100%);
-
-  animation: loadingLine 2.8s cubic-bezier(.77,0,.18,1) forwards;
+.loader-tagline {
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 3px;
+  color: #85827b;
+  opacity: 0;
+  animation: loaderFadeIn .5s ease 1.65s forwards;
 }
 
-@keyframes loadingLine {
-  to {
-    transform: translateX(0);
-  }
+@keyframes loaderRevealTitle {
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
+@keyframes loaderSignIn {
+  from { opacity: 0; transform: rotate(-13deg) translate(10px, 5px); }
+  to { opacity: 1; transform: rotate(-7deg) translate(0, -5px); }
+}
+
+@keyframes loaderDrawSignature {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes loaderExpand {
+  to { width: 75px; }
+}
+
+@keyframes loaderFadeIn {
+  to { opacity: 1; }
+}
+
+@media (max-width: 390px) {
+  .loader-brand { gap: 8px; }
+  .loader-title { letter-spacing: -1.8px; }
+}
 
 /* =========================================================
    NAVIGATION
 ========================================================= */
+
+
 
 .nav {
   position: fixed;
@@ -2158,31 +2194,33 @@ footer {
      LOADER
 ========================================================= -->
 
-<div class="loader" id="loader">
+<div class="loader" id="loader" aria-label="Exposure Notes by Ashu">
 
-  <div class="loader-inner">
+  <main class="loader-intro">
+    <div class="loader-brand">
+      <div class="loader-title">Exposure Notes.</div>
 
-    <div class="loader-title">
-      <span>Exposure Notes</span>
+      <div class="loader-signature">
+        <small>by</small>
+        <strong>Ashu</strong>
+        <svg class="loader-flourish" viewBox="0 0 85 12" aria-hidden="true">
+          <path d="M2 7 C20 2, 35 11, 51 5 S72 1, 82 4"/>
+        </svg>
+      </div>
     </div>
 
-    <div class="loader-line"></div>
-
-  </div>
+    <div class="loader-divider"></div>
+    <div class="loader-tagline">MOMENTS · MOODS · MEMORIES</div>
+  </main>
 
 </div>
 
 
 <script>
 setTimeout(function () {
-
   const loader = document.getElementById("loader");
-
-  if (loader) {
-    loader.classList.add("hidden");
-  }
-
-}, 3200);
+  if (loader) loader.classList.add("hidden");
+}, 2400);
 </script>
 
 
