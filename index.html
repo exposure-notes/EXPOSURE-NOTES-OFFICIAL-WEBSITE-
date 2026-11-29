@@ -1410,11 +1410,25 @@ button {
   touch-action: manipulation;
   background: transparent;
   cursor: pointer;
-  transition: transform .4s ease;
+  filter: drop-shadow(0 0 9px rgba(216,201,168,.3));
+  animation: flowerFloat 3.2s ease-in-out infinite, flowerGlow 2.8s ease-in-out infinite;
+  transition: transform .4s ease, filter .4s ease;
 }
 
-.certificate-flower:hover {
-  transform: rotate(-5deg) scale(1.045);
+.certificate-flower:hover,
+.certificate-flower:focus-visible {
+  transform: scale(1.1) rotate(-7deg);
+  filter: drop-shadow(0 0 13px rgba(216,201,168,.75)) drop-shadow(0 0 28px rgba(216,201,168,.38));
+}
+
+@keyframes flowerFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes flowerGlow {
+  0%, 100% { filter: drop-shadow(0 0 7px rgba(216,201,168,.22)); }
+  50% { filter: drop-shadow(0 0 14px rgba(216,201,168,.62)) drop-shadow(0 0 26px rgba(216,201,168,.24)); }
 }
 
 .certificate-flower:focus { outline: none; }
@@ -1431,10 +1445,21 @@ button {
   width: 43px;
   height: 62px;
   margin: -31px 0 0 -21.5px;
-  border: 1px solid rgba(216,201,168,.75);
+  border: 1px solid rgba(216,201,168,.82);
   border-radius: 52% 52% 46% 46%;
-  background: linear-gradient(155deg,#e9dcc2 0%,#c9b58e 55%,#8e7958 100%);
+  background: linear-gradient(155deg,#f5e9d1 0%,#d6c19a 55%,#927c59 100%);
   transform-origin: 50% 50%;
+  box-shadow: inset 0 0 12px rgba(255,248,226,.28), 0 0 12px rgba(216,201,168,.22);
+  animation: petalBloom 3.2s ease-in-out infinite;
+}
+
+.flower-petal:nth-child(2) { animation-delay: .12s; }
+.flower-petal:nth-child(3) { animation-delay: .24s; }
+.flower-petal:nth-child(4) { animation-delay: .36s; }
+
+@keyframes petalBloom {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
 }
 
 .flower-petal:nth-child(1) { transform: translateY(-25px); }
@@ -1447,27 +1472,37 @@ button {
   z-index: 2;
   left: 50%;
   top: 50%;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   transform: translate(-50%,-50%);
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(238,234,226,.7);
+  border: 1px solid rgba(255,239,204,.9);
   border-radius: 50%;
-  background: #171715;
-  color: var(--accent);
-  font-family: "DM Mono",monospace;
-  font-size: 10px;
-  letter-spacing: .06em;
+  background: radial-gradient(circle at 35% 30%, #fff4d9 0%, #d8c9a8 42%, #8e7958 100%);
+  box-shadow: 0 0 10px rgba(255,226,174,.7), 0 0 22px rgba(216,201,168,.5);
 }
 
 .flower-hint {
-  color: var(--muted);
+  color: var(--accent);
   font-family: "DM Mono",monospace;
   font-size: 8px;
-  letter-spacing: .15em;
+  line-height: 1.6;
+  letter-spacing: .12em;
   text-align: center;
   text-transform: uppercase;
+  max-width: 190px;
+  transition: color .3s ease, text-shadow .3s ease;
+}
+
+.certificate-flower-action:hover .flower-hint {
+  color: #fff2d5;
+  text-shadow: 0 0 12px rgba(216,201,168,.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-flower,
+  .flower-petal {
+    animation: none;
+  }
 }
 
 @media (max-width: 650px) {
@@ -1488,8 +1523,8 @@ button {
   .flower-petal:nth-child(2) { transform: rotate(90deg) translateY(-20px); }
   .flower-petal:nth-child(3) { transform: rotate(180deg) translateY(-20px); }
   .flower-petal:nth-child(4) { transform: rotate(270deg) translateY(-20px); }
-  .flower-center { width: 32px; height: 32px; font-size: 9px; }
-  .flower-hint { font-size: 7px; letter-spacing: .1em; }
+  .flower-center { width: 30px; height: 30px; }
+  .flower-hint { font-size: 7px; letter-spacing: .08em; }
 }
 
 @media (max-width: 390px) {
@@ -2959,16 +2994,16 @@ setTimeout(function () {
 
     <div class="certificate-flower-wrap">
       <div class="certificate-archive-copy">
-        <p class="certificate-archive-kicker">A personal archive / 04 records</p>
+        <p class="certificate-archive-kicker">A personal archive</p>
         <h3 class="certificate-archive-title">A little <em>recognition.</em></h3>
-        <p class="certificate-archive-note">Four moments worth keeping — collected along the journey of exploring photography.</p>
+        <p class="certificate-archive-note">A collection of moments worth keeping — gathered along the journey of exploring photography.</p>
       </div>
       <div class="certificate-flower-action">
         <button class="certificate-flower" id="certificateFlower" type="button" aria-label="Open certificate gallery" aria-haspopup="dialog" aria-controls="certificateModal">
           <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
-          <span class="flower-center">04</span>
+          <span class="flower-center" aria-hidden="true"></span>
         </button>
-        <p class="flower-hint">Open archive</p>
+        <p class="flower-hint">Tap the flower to view certificates</p>
       </div>
     </div>
 
