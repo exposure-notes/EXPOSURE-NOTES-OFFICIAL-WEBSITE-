@@ -1346,48 +1346,63 @@ button {
 ========================================================= */
 
 .certificate-flower-wrap {
-  position: relative;
-  min-height: 310px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: center;
-  padding: 0;
-  isolation: isolate;
+  gap: 40px;
+  min-height: 220px;
+  padding: 32px clamp(22px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(105deg, rgba(238,234,226,.035), rgba(238,234,226,.008) 58%, transparent);
 }
 
-.certificate-flower-wrap::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: min(420px, 78vw);
-  aspect-ratio: 1;
-  border: 1px solid rgba(216,201,168,.10);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(216,201,168,.075) 0%, rgba(216,201,168,.025) 42%, transparent 70%);
-  box-shadow: 0 0 90px rgba(216,201,168,.045);
+.certificate-archive-copy {
+  max-width: 620px;
 }
 
-.certificate-flower-wrap::after {
-  content: "A PERSONAL ARCHIVE  ·  FOUR MOMENTS OF RECOGNITION";
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 90%;
-  color: var(--dim);
+.certificate-archive-kicker {
+  margin-bottom: 18px;
+  color: var(--accent);
   font-family: "DM Mono", monospace;
-  font-size: 8px;
-  letter-spacing: .16em;
-  text-align: center;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.certificate-archive-title {
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: .95;
+  letter-spacing: -.06em;
+  font-weight: 400;
+}
+
+.certificate-archive-title em {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+}
+
+.certificate-archive-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.certificate-flower-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 150px;
 }
 
 .certificate-flower {
   position: relative;
-  width: 190px;
-  height: 190px;
+  width: 124px;
+  height: 124px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   padding: 0;
   appearance: none;
   -webkit-appearance: none;
@@ -1395,71 +1410,93 @@ button {
   touch-action: manipulation;
   background: transparent;
   cursor: pointer;
-  filter: drop-shadow(0 12px 28px rgba(216,201,168,.13));
-  transition: transform .5s ease, filter .5s ease;
+  transition: transform .4s ease;
 }
 
 .certificate-flower:hover {
-  transform: scale(1.06) rotate(-3deg);
-  filter: drop-shadow(0 16px 34px rgba(216,201,168,.24));
+  transform: rotate(-5deg) scale(1.045);
 }
 
-.certificate-flower:focus {
-  outline: none;
-}
+.certificate-flower:focus { outline: none; }
 
 .certificate-flower:focus-visible {
   outline: 1px solid var(--accent);
-  outline-offset: 9px;
+  outline-offset: 8px;
 }
 
 .flower-petal {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 62px;
-  height: 91px;
-  margin: -45.5px 0 0 -31px;
-  border: 1px solid rgba(216,201,168,.68);
+  width: 43px;
+  height: 62px;
+  margin: -31px 0 0 -21.5px;
+  border: 1px solid rgba(216,201,168,.75);
   border-radius: 52% 52% 46% 46%;
-  background: linear-gradient(155deg,#f0e2c5 0%,#d8c19a 48%,#9c8058 100%);
+  background: linear-gradient(155deg,#e9dcc2 0%,#c9b58e 55%,#8e7958 100%);
   transform-origin: 50% 50%;
-  box-shadow: inset 0 0 18px rgba(255,255,255,.24), 0 4px 16px rgba(0,0,0,.18);
 }
 
-.flower-petal:nth-child(1) { transform: translateY(-39px); }
-.flower-petal:nth-child(2) { transform: rotate(90deg) translateY(-39px); }
-.flower-petal:nth-child(3) { transform: rotate(180deg) translateY(-39px); }
-.flower-petal:nth-child(4) { transform: rotate(270deg) translateY(-39px); }
+.flower-petal:nth-child(1) { transform: translateY(-25px); }
+.flower-petal:nth-child(2) { transform: rotate(90deg) translateY(-25px); }
+.flower-petal:nth-child(3) { transform: rotate(180deg) translateY(-25px); }
+.flower-petal:nth-child(4) { transform: rotate(270deg) translateY(-25px); }
 
 .flower-center {
   position: absolute;
   z-index: 2;
   left: 50%;
   top: 50%;
-  width: 52px;
-  height: 52px;
+  width: 38px;
+  height: 38px;
   transform: translate(-50%,-50%);
   display: grid;
   place-items: center;
-  border: 1px solid rgba(238,234,226,.75);
+  border: 1px solid rgba(238,234,226,.7);
   border-radius: 50%;
   background: #171715;
   color: var(--accent);
   font-family: "DM Mono",monospace;
-  font-size: 11px;
-  letter-spacing: .08em;
-  box-shadow: 0 0 0 5px rgba(13,13,12,.28), 0 0 22px rgba(216,201,168,.14);
+  font-size: 10px;
+  letter-spacing: .06em;
 }
 
 .flower-hint {
-  margin-top: 4px;
-  text-align: center;
   color: var(--muted);
   font-family: "DM Mono",monospace;
-  font-size: 9px;
-  letter-spacing: .2em;
+  font-size: 8px;
+  letter-spacing: .15em;
+  text-align: center;
   text-transform: uppercase;
+}
+
+@media (max-width: 650px) {
+  .certificate-flower-wrap {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    min-height: 190px;
+    padding: 25px 16px;
+  }
+
+  .certificate-archive-kicker { font-size: 8px; }
+  .certificate-archive-title { font-size: clamp(28px, 8vw, 42px); }
+  .certificate-archive-note { max-width: 260px; font-size: 11px; }
+  .certificate-flower-action { min-width: 105px; }
+  .certificate-flower { width: 100px; height: 100px; }
+  .flower-petal { width: 35px; height: 50px; margin: -25px 0 0 -17.5px; }
+  .flower-petal:nth-child(1) { transform: translateY(-20px); }
+  .flower-petal:nth-child(2) { transform: rotate(90deg) translateY(-20px); }
+  .flower-petal:nth-child(3) { transform: rotate(180deg) translateY(-20px); }
+  .flower-petal:nth-child(4) { transform: rotate(270deg) translateY(-20px); }
+  .flower-center { width: 32px; height: 32px; font-size: 9px; }
+  .flower-hint { font-size: 7px; letter-spacing: .1em; }
+}
+
+@media (max-width: 390px) {
+  .certificate-flower-wrap { grid-template-columns: 1fr; }
+  .certificate-flower-action { flex-direction: row; justify-content: flex-start; }
+  .certificate-flower { width: 82px; height: 82px; }
+  .flower-hint { text-align: left; }
 }
 
 .certificate-modal {
@@ -2921,12 +2958,17 @@ setTimeout(function () {
 
 
     <div class="certificate-flower-wrap">
-      <div>
+      <div class="certificate-archive-copy">
+        <p class="certificate-archive-kicker">A personal archive / 04 records</p>
+        <h3 class="certificate-archive-title">A little <em>recognition.</em></h3>
+        <p class="certificate-archive-note">Four moments worth keeping — collected along the journey of exploring photography.</p>
+      </div>
+      <div class="certificate-flower-action">
         <button class="certificate-flower" id="certificateFlower" type="button" aria-label="Open certificate gallery" aria-haspopup="dialog" aria-controls="certificateModal">
           <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
           <span class="flower-center">04</span>
         </button>
-        <p class="flower-hint">Tap the flower to view certificates</p>
+        <p class="flower-hint">Open archive</p>
       </div>
     </div>
 
