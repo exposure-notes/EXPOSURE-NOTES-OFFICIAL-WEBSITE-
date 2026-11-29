@@ -838,6 +838,11 @@ button {
   background: #080808;
 }
 
+/* Keep the Durga Puja gallery at a stable landscape ratio. */
+.durga-slideshow {
+  aspect-ratio: 4 / 3;
+}
+
 .slide {
   position: absolute;
   inset: 0;
@@ -2091,7 +2096,7 @@ setTimeout(function () {
         </h3>
 
         <div class="photo-type">
-          Series / 02 Frames
+          Series / 04 Frames
         </div>
 
       </div>
@@ -2102,7 +2107,7 @@ setTimeout(function () {
         <div class="photo-frame-inner">
 
           <div
-            class="slideshow"
+            class="slideshow durga-slideshow"
             data-slideshow
           >
 
@@ -2145,15 +2150,6 @@ setTimeout(function () {
 
             </div>
 
-
-            <div class="slide">
-
-              <img
-                src="Photography/2026durga3.jpg"
-                alt="Durga Puja 2026 photograph 3"
-              >
-
-            </div>
 
           </div>
 
@@ -3148,6 +3144,10 @@ document
 
 
     function setRatio(slide) {
+
+      if (slideshow.classList.contains("durga-slideshow")) {
+        return;
+      }
 
       const image =
         slide.querySelector("img");
