@@ -2183,6 +2183,103 @@ footer {
 
 }
 
+
+/* =========================================================
+   LATEST INSTAGRAM POSTS
+========================================================= */
+
+.latest-posts {
+  padding: 105px 0 115px;
+}
+
+.latest-posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.latest-posts-note {
+  max-width: 280px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.latest-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.latest-post {
+  min-width: 0;
+  padding: 8px;
+  background: #111110;
+  border: 1px solid rgba(238,234,226,.16);
+}
+
+.latest-post-image {
+  height: clamp(260px, 34vw, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080808;
+}
+
+.latest-post-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.latest-posts-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--text);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: color .3s ease, gap .3s ease;
+}
+
+.latest-posts-link:hover {
+  color: var(--accent);
+  gap: 13px;
+}
+
+@media (max-width: 700px) {
+  .latest-posts {
+    padding: 75px 0 85px;
+  }
+
+  .latest-posts-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .latest-posts-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .latest-post-image {
+    height: min(115vw, 480px);
+  }
+}
+
 </style>
 </head>
 
@@ -2371,6 +2468,73 @@ setTimeout(function () {
 <!-- =========================================================
      FRAMES
 ========================================================= -->
+
+
+<!-- =========================================================
+     LATEST INSTAGRAM POSTS
+========================================================= -->
+
+<section class="latest-posts" id="latest-posts">
+
+  <div class="container">
+
+    <div class="latest-posts-header">
+      <div>
+        <div class="section-number">02 / Instagram</div>
+        <h2 class="section-heading">LATEST <em>POSTS</em></h2>
+      </div>
+      <p class="latest-posts-note">
+        A glimpse of the moments shared lately.
+      </p>
+    </div>
+
+    <div class="latest-posts-grid">
+
+      <div class="latest-post">
+        <div class="latest-post-image">
+          <img
+            src="Photography/file_00000000cb5c82119bd307de0bb58777.png"
+            alt="Latest Instagram post — Bidipta and Manraj Veer concert"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+      <div class="latest-post">
+        <div class="latest-post-image">
+          <img
+            src="Photography/IMG_20261218_192509.jpg"
+            alt="Latest Instagram post — concert photograph"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+      <div class="latest-post">
+        <div class="latest-post-image">
+          <img
+            src="Photography/IMG_20261218_205319.jpg"
+            alt="Latest Instagram post — live concert photograph"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+    </div>
+
+    <a
+      class="latest-posts-link"
+      href="https://www.instagram.com/exposure_notes/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      VISIT INSTAGRAM <span aria-hidden="true">↗</span>
+    </a>
+
+  </div>
+
+</section>
+
 
 <section class="frames" id="frames">
 
