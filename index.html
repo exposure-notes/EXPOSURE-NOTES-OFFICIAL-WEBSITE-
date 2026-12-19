@@ -2215,8 +2215,56 @@ footer {
   aspect-ratio: var(--ratio, 4 / 3);
   overflow: hidden;
   background: #080808;
-  border: 1px solid rgba(238,234,226,.16);
+  border: 1px solid rgba(216,201,168,.28);
   padding: 8px;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(216,201,168,.05),
+    0 0 35px rgba(216,201,168,.12),
+    inset 0 0 22px rgba(216,201,168,.035);
+  transition:
+    border-color .5s ease,
+    box-shadow .5s ease;
+}
+
+.latest-posts-slideshow:hover {
+  border-color: rgba(216,201,168,.48);
+  box-shadow:
+    0 0 0 1px rgba(216,201,168,.08),
+    0 0 48px rgba(216,201,168,.18),
+    inset 0 0 28px rgba(216,201,168,.05);
+}
+
+.latest-posts-slideshow::before,
+.latest-posts-slideshow::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.latest-posts-slideshow::before {
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow:
+    0 0 8px rgba(216,201,168,.75),
+    0 0 16px rgba(216,201,168,.35);
+  animation: borderSweep 2.8s linear infinite;
+}
+
+.latest-posts-slideshow::after {
+  top: -20%;
+  left: 0;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  box-shadow:
+    0 0 8px rgba(216,201,168,.65),
+    0 0 15px rgba(216,201,168,.3);
+  animation: borderSweepVertical 3.6s linear infinite;
 }
 
 .latest-posts-slideshow .slide {
