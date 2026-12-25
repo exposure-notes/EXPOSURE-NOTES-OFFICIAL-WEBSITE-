@@ -859,6 +859,79 @@ button {
 
 
 /* =========================================================
+   AUTO-LOADED LATEST POSTS
+   Reads every image in Photography/Latest Post from GitHub.
+========================================================= */
+
+document.querySelectorAll("[data-auto-latest]").forEach(function(slideshow) {
+  const api = "https://api.github.com/repos/exposure-notes/EXPOSURE-NOTES-OFFICIAL-WEBSITE-/contents/Photography/Latest%20Post?ref=main";
+
+  fetch(api, { cache: "no-store" })
+    .then(function(response) {
+      if (!response.ok) throw new Error("Could not load Latest Post folder");
+      return response.json();
+    })
+    .then(function(files) {
+      const images = files
+        .filter(function(file) {
+          return file.type === "file" && /\\.(jpe?g|png|webp|gif)$/i.test(file.name);
+        })
+        .sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+      slideshow.innerHTML = "";
+
+      if (!images.length) {
+        slideshow.innerHTML = '<div class="slide active"><p class="latest-posts-note">New photographs coming soon.</p></div>';
+        return;
+      }
+
+      images.forEach(function(file, i) {
+        const slide = document.createElement("div");
+        slide.className = "slide" + (i === 0 ? " active" : "");
+        const image = document.createElement("img");
+        image.src = file.download_url;
+        image.alt = "Latest Instagram post";
+        image.loading = i === 0 ? "eager" : "lazy";
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "contain";
+        slide.appendChild(image);
+        slideshow.appendChild(slide);
+      });
+
+      const slides = Array.from(slideshow.querySelectorAll(".slide"));
+      let index = 0;
+
+      function setRatio(slide) {
+        const image = slide.querySelector("img");
+        if (!image) return;
+        function update() {
+          if (image.naturalWidth && image.naturalHeight) {
+            slideshow.style.setProperty("--ratio", image.naturalWidth + " / " + image.naturalHeight);
+          }
+        }
+        if (image.complete) update();
+        else image.addEventListener("load", update, { once: true });
+      }
+
+      setRatio(slides[0]);
+      if (slides.length > 1) {
+        window.setInterval(function() {
+          slides[index].classList.remove("active");
+          index = (index + 1) % slides.length;
+          slides[index].classList.add("active");
+          setRatio(slides[index]);
+        }, 3400);
+      }
+    })
+    .catch(function(error) {
+      console.error("Latest Posts slideshow:", error);
+      slideshow.innerHTML = '<div class="slide active"><p class="latest-posts-note">Latest photographs are temporarily unavailable.</p></div>';
+    });
+});
+
+
+/* =========================================================
    SLIDESHOW
 ========================================================= */
 
@@ -2529,32 +2602,10 @@ setTimeout(function () {
       </p>
     </div>
 
-    <div class="latest-posts-slideshow slideshow" data-slideshow aria-label="Latest Instagram posts">
-
+    <div class="latest-posts-slideshow slideshow" data-auto-latest aria-label="Latest Instagram posts">
       <div class="slide active">
-        <img
-          src="Photography/file_00000000cb5c82119bd307de0bb58777.png"
-          alt="Latest Instagram post — Bidipta and Manraj Veer concert"
-          loading="eager"
-        >
+        <p class="latest-posts-note">Loading latest photographs…</p>
       </div>
-
-      <div class="slide">
-        <img
-          src="Photography/IMG_20261218_192509.jpg"
-          alt="Latest Instagram post — concert photograph"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="slide">
-        <img
-          src="Photography/IMG_20261218_205319.jpg"
-          alt="Latest Instagram post — live concert photograph"
-          loading="lazy"
-        >
-      </div>
-
     </div>
 
     <a
