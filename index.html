@@ -991,6 +991,9 @@ button {
   isolation: isolate;
 }
 
+.railway-image.slideshow { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; overflow: hidden; }
+.railway-image.slideshow .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
 .railway-image {
   position: absolute;
 
@@ -1706,6 +1709,10 @@ button, a, [role="button"] {
 
   background: #080808;
 }
+
+.feature-folder-slideshow { width: 100%; aspect-ratio: var(--ratio, 16 / 9); overflow: hidden; background: #080808; }
+.feature-folder-slideshow .slide img { width: 100%; height: 100%; object-fit: contain; }
+.feature-folder-slideshow .slide.active img { transform: scale(1); }
 
 .feature-image img {
   display: block;
@@ -2529,7 +2536,7 @@ setTimeout(function () {
       </p>
     </div>
 
-    <div class="latest-posts-slideshow slideshow" data-auto-latest aria-label="Latest Instagram posts">
+    <div class="latest-posts-slideshow slideshow" data-auto-folder="Latest Post" data-auto-alt="Latest Instagram post" aria-label="Latest Instagram posts">
       <div class="slide active">
         <p class="latest-posts-note">Loading latest photographs…</p>
       </div>
@@ -2604,62 +2611,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <div
-            class="slideshow durga-slideshow"
-            data-slideshow
-          >
-
-            <div class="slide active">
-
-              <img
-                src="Photography/💝(WEBP)_1.webp"
-                alt="Durga Puja photograph"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/💝(WEBP)_2.webp"
-                alt="Durga Puja photograph 2"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/2026durga1.jpg"
-                alt="Durga Puja 2026 photograph 1"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/2026durga2.jpg"
-                alt="Durga Puja 2026 photograph 2"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/Agle baras fir aana maa 💕 _._.__durgapuja2026 _deoghar _durgapujo _maadurga _माँ(WEBP).webp"
-                alt="Durga Puja — Agle baras fir aana Maa"
-              >
-
-            </div>
-
-
-          </div>
+          <div class="slideshow durga-slideshow" data-auto-folder="Durga Puja" data-auto-alt="Durga Puja photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2706,10 +2658,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <img
-            src="Photography/Sukoon wallpaper ❤️ _Shot by ashu _ayush_yt69_._._._.__bolbam3 _bolbam _babadhamàa _deoghar _deoghar_jharkhand _explorepage _exploring _explore _foll_1.webp"
-            alt="Baba Baidyanath photograph"
-          >
+          <div class="slideshow" data-auto-folder="Baba Baidyanath" data-auto-alt="Baba Baidyanath photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2756,10 +2705,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <img
-            src="Photography/Where the river whispers peace _ Narmada._._._._._.__laugh _lol _funny _entertainment _jokes _joke _crazy _joker _lmao _memes _intags _comedy _fun _meme __1.webp"
-            alt="Riverside photograph"
-          >
+          <div class="slideshow" data-auto-folder="Riverside Stories" data-auto-alt="Riverside Stories photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2806,10 +2752,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <img
-            src="Photography/Midnight vibes 💝(WEBP).webp"
-            alt="Midnight photograph"
-          >
+          <div class="slideshow" data-auto-folder="Midnight Clicks" data-auto-alt="Midnight Clicks photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2856,10 +2799,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <img
-            src="Photography/Instagram - 1789801681739(WEBP).webp"
-            alt="Evening photograph"
-          >
+          <div class="slideshow" data-auto-folder="Evening Frames" data-auto-alt="Evening Frames photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2906,10 +2846,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <img
-            src="Photography/Instagram - 1789801670211(WEBP).webp"
-            alt="Light and learning photograph"
-          >
+          <div class="slideshow" data-auto-folder="Light & Learning" data-auto-alt="Light & Learning photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -2956,41 +2893,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <div
-            class="slideshow"
-            data-slideshow
-          >
-
-            <div class="slide active">
-
-              <img
-                src="Photography/InShot_20261130_044422877.jpg"
-                alt="Pretty Little Baby portrait photograph"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/Knock knock 😾__😺 🗣️ meowdarrrrr(WEBP).webp"
-                alt="Pretty Little Baby — Knock knock"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/Knock knock 😾__😺 🗣️ meowdarrrrr(WEBP)_1.webp"
-                alt="Pretty Little Baby — Knock knock, second frame"
-              >
-
-            </div>
-
-          </div>
+          <div class="slideshow" data-auto-folder="Pretty Little Baby" data-auto-alt="Pretty Little Baby photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -3037,21 +2940,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <div
-            class="slideshow"
-            data-slideshow
-          >
-
-            <div class="slide active">
-
-              <img
-                src="Photography/poetryinmotion(WEBP).webp"
-                alt="Quotes — Ghulam Ali ghazal and Urdu poetry"
-              >
-
-            </div>
-
-          </div>
+          <div class="slideshow" data-auto-folder="Quotes" data-auto-alt="Quotes photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -3094,53 +2983,7 @@ setTimeout(function () {
 
         <div class="photo-frame-inner">
 
-          <div
-            class="slideshow"
-            data-slideshow
-          >
-
-            <div class="slide active">
-
-              <img
-                src="Photography/Horizon 2k26 fest Bcrec evening 🌆__bcrechorizon.offical(WEBP)_1.webp"
-                alt="Horizon 2K26 event photograph"
-              >
-
-            </div>
-
-
-            <div class="slide">
-
-              <img
-                src="Photography/Horizon 2k26 fest Bcrec evening 🌆__bcrechorizon.offical(WEBP).webp"
-                alt="Horizon 2K26 event photograph"
-              >
-
-            </div>
-
-
-            <div class="slide">
-              <img
-                src="Photography/Latest Post/file_00000000cb5c82119bd307de0bb58777.png"
-                alt="Event Beauty — Bidipta and Manraj Veer concert"
-              >
-            </div>
-
-            <div class="slide">
-              <img
-                src="Photography/Latest Post/IMG_20261218_192509.jpg"
-                alt="Event Beauty — Manraj Veer live concert"
-              >
-            </div>
-
-            <div class="slide">
-              <img
-                src="Photography/Latest Post/IMG_20261218_205319.jpg"
-                alt="Event Beauty — Swapanpur live concert"
-              >
-            </div>
-
-          </div>
+          <div class="slideshow" data-auto-folder="Event Beauty" data-auto-alt="Event Beauty photograph"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         </div>
 
@@ -3188,11 +3031,7 @@ setTimeout(function () {
 
   <div class="railway-card">
 
-    <img
-      src="Photography/IMG_20251224_013237.jpg"
-      alt="Railway After Dark — Indian Railways photography by Ashu"
-      class="railway-image"
-    >
+    <div class="railway-image slideshow" data-auto-folder="Railway After Dark" data-auto-alt="Railway After Dark photograph" data-auto-fit="cover"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
 
     <div class="railway-overlay"></div>
@@ -3308,7 +3147,7 @@ setTimeout(function () {
           <button class="certificate-close" id="closeCertificateModal" type="button" aria-label="Close certificate gallery">×</button>
         </div>
 
-    <div class="certificate-grid">
+    <div class="certificate-grid" data-auto-append-folder="Certificates">
 
 
       <article class="certificate">
@@ -3329,7 +3168,7 @@ setTimeout(function () {
         <div class="certificate-frame">
 
           <img
-            src="Photography/Screenshot_2026_0919_135300.png"
+            src="Photography/Certificates/Screenshot_2026_0919_135300.png"
             alt="Participation certificate in Season 8 of Online Global Photography Contest"
           >
 
@@ -3365,7 +3204,7 @@ setTimeout(function () {
         <div class="certificate-frame">
 
           <img
-            src="Photography/Screenshot_2026_0919_135648.png"
+            src="Photography/Certificates/Screenshot_2026_0919_135648.png"
             alt="Certificate of Appreciation"
           >
 
@@ -3397,7 +3236,7 @@ setTimeout(function () {
         <div class="certificate-frame">
 
           <img
-            src="Photography/Screenshot_2026_0919_135700.png"
+            src="Photography/Certificates/Screenshot_2026_0919_135700.png"
             alt="12th runner-up certificate"
           >
 
@@ -3429,7 +3268,7 @@ setTimeout(function () {
         <div class="certificate-frame">
 
           <img
-            src="Photography/Screenshot_2026_0919_135716.png"
+            src="Photography/Certificates/Screenshot_2026_0919_135716.png"
             alt="Global Photography Contest 2025 certificate"
           >
 
@@ -3464,10 +3303,7 @@ setTimeout(function () {
 
       <div class="feature-image">
 
-        <img
-          src="Photography/💕👀_._._.__bolbam3 _bolbam _babadhamàa _deoghar _deoghar_jharkhand _explorepage _exploring _explore _followforfollowback _instagood _instalike _insta(.webp"
-          alt="Baba Baidyanath Deoghar photograph"
-        >
+        <div class="feature-folder-slideshow slideshow" data-auto-folder="Cinematic Feature" data-auto-alt="Cinematic photography feature"><div class="slide active"><p class="latest-posts-note">Loading photographs…</p></div></div>
 
         <div class="feature-overlay">
 
@@ -3697,80 +3533,75 @@ setTimeout(function () {
 <script>
 
 /* =========================================================
-   AUTO-LOADED LATEST POSTS
-   Reads every image in Photography/Latest Post from GitHub.
+   FOLDER-DRIVEN PHOTOGRAPHY COLLECTIONS
+   One Git tree request discovers every image folder.
 ========================================================= */
-
-document.querySelectorAll("[data-auto-latest]").forEach(function(slideshow) {
-  const api = "https://api.github.com/repos/exposure-notes/EXPOSURE-NOTES-OFFICIAL-WEBSITE-/contents/Photography/Latest%20Post?ref=main";
-
-  fetch(api, { cache: "no-store" })
-    .then(function(response) {
-      if (!response.ok) throw new Error("Could not load Latest Post folder");
-      return response.json();
-    })
-    .then(function(files) {
-      const images = files
-        .filter(function(file) {
-          return file.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(file.name);
-        })
-        .sort(function(a, b) { return a.name.localeCompare(b.name); });
-
-      slideshow.innerHTML = "";
-
-      if (!images.length) {
-        slideshow.innerHTML = '<div class="slide active"><p class="latest-posts-note">New photographs coming soon.</p></div>';
-        return;
-      }
-
-      images.forEach(function(file, i) {
-        const slide = document.createElement("div");
-        slide.className = "slide" + (i === 0 ? " active" : "");
-        const image = document.createElement("img");
-        image.src = file.download_url;
-        image.alt = "Latest Instagram post";
-        image.loading = i === 0 ? "eager" : "lazy";
-        image.style.width = "100%";
-        image.style.height = "100%";
-        image.style.objectFit = "contain";
-        slide.appendChild(image);
-        slideshow.appendChild(slide);
-      });
-
-      const slides = Array.from(slideshow.querySelectorAll(".slide"));
-      let index = 0;
-
-      function setRatio(slide) {
-        const image = slide.querySelector("img");
-        if (!image) return;
-        function update() {
-          if (image.naturalWidth && image.naturalHeight) {
-            slideshow.style.setProperty("--ratio", image.naturalWidth + " / " + image.naturalHeight);
-          }
-        }
-        if (image.complete) update();
-        else image.addEventListener("load", update, { once: true });
-      }
-
-      setRatio(slides[0]);
-      if (slides.length > 1) {
-        window.setInterval(function() {
-          slides[index].classList.remove("active");
-          index = (index + 1) % slides.length;
-          slides[index].classList.add("active");
-          setRatio(slides[index]);
-        }, 3400);
-      }
-    })
-    .catch(function(error) {
-      console.error("Latest Posts slideshow:", error);
-      slideshow.innerHTML = '<div class="slide active"><p class="latest-posts-note">Latest photographs are temporarily unavailable.</p></div>';
+(function() {
+  const repo = "exposure-notes/EXPOSURE-NOTES-OFFICIAL-WEBSITE-";
+  const branch = "main";
+  const treeUrl = "https://api.github.com/repos/" + repo + "/git/trees/" + branch + "?recursive=1";
+  const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
+  function rawUrl(path) {
+    return "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + path.split("/").map(encodeURIComponent).join("/");
+  }
+  function addSlides(container, files, altText, fit) {
+    container.innerHTML = "";
+    if (!files.length) { container.innerHTML = '<div class="slide active"><p class="latest-posts-note">New photographs coming soon.</p></div>'; return; }
+    files.forEach(function(file, i) {
+      const slide=document.createElement("div"); slide.className="slide"+(i===0?" active":"");
+      const image=document.createElement("img"); image.src=rawUrl(file.path); image.alt=altText||"Photography by Ashu";
+      image.loading=i===0?"eager":"lazy"; image.style.width="100%"; image.style.height="100%";
+      image.style.objectFit=fit||"contain"; image.style.objectPosition="center";
+      slide.appendChild(image); container.appendChild(slide);
     });
-});
-
-
-
-
+    const slides=Array.from(container.querySelectorAll(".slide")); let index=0;
+    function setRatio(slide) {
+      if(container.classList.contains("durga-slideshow")||container.classList.contains("railway-image"))return;
+      const image=slide.querySelector("img"); if(!image)return;
+      function update(){if(image.naturalWidth&&image.naturalHeight)container.style.setProperty("--ratio",image.naturalWidth+" / "+image.naturalHeight);}
+      if(image.complete)update();else image.addEventListener("load",update,{once:true});
+    }
+    setRatio(slides[0]);
+    if(slides.length>1)window.setInterval(function(){
+      slides[index].classList.remove("active"); index=(index+1)%slides.length;
+      slides[index].classList.add("active"); setRatio(slides[index]);
+    },3400);
+  }
+  function appendCertificates(grid,files) {
+    const known=new Set(Array.from(grid.querySelectorAll("img")).map(function(img){return img.getAttribute("src").split("/").pop();}));
+    let count=grid.querySelectorAll(".certificate").length;
+    files.forEach(function(file){
+      const name=file.path.split("/").pop(); if(known.has(name))return; count++;
+      const article=document.createElement("article"); article.className="certificate";
+      const top=document.createElement("div"); top.className="certificate-top";
+      const number=document.createElement("span"); number.textContent="Archive / "+String(count).padStart(3,"0");
+      const kind=document.createElement("span"); kind.textContent="Certificate"; top.appendChild(number); top.appendChild(kind);
+      const frame=document.createElement("div"); frame.className="certificate-frame";
+      const image=document.createElement("img"); image.src=rawUrl(file.path); image.alt="Additional photography certificate"; image.loading="lazy"; frame.appendChild(image);
+      const caption=document.createElement("p"); caption.className="certificate-name"; caption.textContent="Additional certificate";
+      article.appendChild(top); article.appendChild(frame); article.appendChild(caption); grid.appendChild(article);
+    });
+  }
+  fetch(treeUrl,{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("Could not read Photography folders");return response.json();})
+    .then(function(tree){
+      if(tree.truncated)throw new Error("Photography folder index is too large to read completely");
+      const files=tree.tree.filter(function(item){return item.type==="blob"&&imagePattern.test(item.path);});
+      document.querySelectorAll("[data-auto-folder]").forEach(function(container){
+        const folder="Photography/"+container.getAttribute("data-auto-folder")+"/";
+        const folderFiles=files.filter(function(file){return file.path.startsWith(folder);}).sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true,sensitivity:"base"});});
+        addSlides(container,folderFiles,container.getAttribute("data-auto-alt"),container.getAttribute("data-auto-fit"));
+      });
+      document.querySelectorAll("[data-auto-append-folder]").forEach(function(grid){
+        const folder="Photography/"+grid.getAttribute("data-auto-append-folder")+"/";
+        const folderFiles=files.filter(function(file){return file.path.startsWith(folder);}).sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true,sensitivity:"base"});});
+        appendCertificates(grid,folderFiles);
+      });
+    }).catch(function(error){
+      console.error("Photography folder loader:",error);
+      document.querySelectorAll("[data-auto-folder]").forEach(function(container){container.innerHTML='<div class="slide active"><p class="latest-posts-note">Photographs are temporarily unavailable.</p></div>';});
+    });
+})();
+ 
 /* =========================================================
    SCROLL EFFECT
 ========================================================= */
